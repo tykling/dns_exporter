@@ -8,7 +8,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-import httpx
+import httpx2
 import pytest
 import requests
 from dns.quic._sync import SyncQuicConnection
@@ -253,7 +253,7 @@ def test_doh_socket_cache_delete(exporter, caplog):
     cachekey = socket_cache.get_cache_key(config=config)
     sock, reused = socket_cache.get_doh_socket(config=config, verify=True)
     assert isinstance(sock, DoHSocket)
-    assert isinstance(sock.socket, httpx.Client)
+    assert isinstance(sock.socket, httpx2.Client)
     assert not reused
     assert len(socket_cache.doh_sockets[cachekey].sockets) == 1
     socket_cache.delete_socket(sock=sock)

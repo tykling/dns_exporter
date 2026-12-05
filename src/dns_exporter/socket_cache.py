@@ -13,12 +13,11 @@ import threading
 import time
 from collections import deque
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple, Self
 
 import dns.query
 import dns.quic
-import httpx
-from typing_extensions import Self
+import httpx2
 
 from dns_exporter.metrics import (
     dnsexp_socket_age_seconds,
@@ -144,7 +143,7 @@ class DoTSockLock(NamedTuple):
 class DoHSocket(BaseSocket):
     """DoH v4 or v6 reusable socket."""
 
-    socket: httpx.Client
+    socket: httpx2.Client
 
 
 class DoHSockLock(NamedTuple):
@@ -343,7 +342,7 @@ class SocketCache(Singleton):
                 family=config.family,
             )
             sock = DoHSocket(
-                socket=httpx.Client(http1=False, http2=True, verify=verify, transport=transport),
+                socket=httpx2.Client(http1=False, http2=True, verify=verify, transport=transport),
                 serial=i,
                 cachekey=cachekey,
                 lock=threading.Lock(),

@@ -90,7 +90,7 @@ class RRValidator:
     """``fail_if_count_gt`` is an integer, fail the query if the number of RRs is larger than this number."""
 
     @classmethod
-    def create(  # noqa: PLR0913
+    def create(  # noqa: PLR0913 PLR0917
         cls: type[RRValidator],
         fail_if_matches_regexp: list[str] | None = None,
         fail_if_all_match_regexp: list[str] | None = None,
@@ -466,7 +466,7 @@ class Config:
         return json.dumps(conf)
 
     def get_tls_context(self) -> ssl.SSLContext | bool:
-        """Return a bool or ssl.SSLContext instance. Only used by protocol doh (which uses httpx)."""
+        """Return a bool or ssl.SSLContext instance. Only used by protocol doh (which uses httpx2)."""
         # is there a custom verify_certificate_path?
         if self.verify_certificate_path and self.verify_certificate:
             # verify with custom ca path, determine dir or file

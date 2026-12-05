@@ -146,10 +146,10 @@ def configure_logging(args: argparse.Namespace) -> None:
     # also configure the root logger
     rootlogger = logging.getLogger("")
     rootlogger.setLevel(level)
-    # httpx is noisy at INFO
+    # httpx2 is noisy at INFO
     if level == "INFO":
-        # httpx is noisy at level info, cap to WARNING
-        logging.getLogger("httpx").setLevel(logging.WARNING)
+        # httpx2 is noisy at level info, cap to WARNING
+        logging.getLogger("httpx2").setLevel(logging.WARNING)
     logger.info(
         f"dns_exporter v{DNSExporter.__version__} starting up - logging at level {level}",
     )

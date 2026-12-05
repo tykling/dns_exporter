@@ -15,33 +15,32 @@ keywords = ["prometheus", "dns", "monitoring"]
 license = {text = "BSD 3-Clause License"}
 name = "dns_exporter"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 
 ########### DEPENDENCIES ###############
 dependencies = [
-    "dnspython[doh,dnssec,idna,doq] >= 2.7.0",
-    "PyYAML >= 6.0",
-    "prometheus-client >= 0.15.0",
+    "dnspython[doh,dnssec,idna,doq] >= 2.9.2",
+    "PyYAML >= 6.0.4",
+    "prometheus-client >= 0.26.0",
     "PySocks >= 1.7.1",
-    "typing_extensions>=4.15.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pre-commit == 4.6.0", "setuptools-scm == 10.0.5"]
+dev = ["prek == 0.6.0", "setuptools-scm == 10.0.5"]
 test = [
     "chardet==7.4.3", # pinned for requests compatibility
     "coverage[toml]==7.11.3",
+    "gera2ld-pyserve==0.3.2",
     "gera2ld.socks==0.5.0",
-    "prometheus-client==0.25.0",
     "pytest==9.0.3",
     "pytest-cov==7.1.0",
     "pytest-mock==3.15.1",
-    "pytest-order==1.4.0",
-    "pytest-rerunfailures==16.1",
+    "pytest-order==1.5.0",
+    "pytest-rerunfailures==16.7",
     "requests==2.34.2",
     "pytest-randomly==4.1.0",
-    "tox==4.32.0",
+    "tox==4.67.19",
     "types-PyYAML==6.0.12.20260518",
 ]
 docs = ["Sphinx==8.1.3", "sphinx_changelog==1.6.0"]
@@ -83,6 +82,7 @@ ignore = [
     "EM101", # Exception must not use a string literal, assign to variable first
     "COM812", # missing-trailing-comma (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
     "ISC001", # single-line-implicit-string-concatenation (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
+    "CPY001", # no copyright notice at top of file
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -97,6 +97,7 @@ convention = "google"
     "ANN001", # Missing type annotation for function argument ...
     "ANN201", # Missing return type annotation for public function ...
     "E501", # Line too long
+    "S607", # Starting a process with a partial executable path
 ]
 "conftest.py" = [
     "T201", # print()
@@ -104,6 +105,8 @@ convention = "google"
     "ANN201", # Missing return type annotation for public function ...
     "INP001", # File `conftest.py` is part of an implicit namespace package. Add an `__init__.py`
     "PT004", # Fixture ... does not return anything, add leading underscore
+    "S607", # Starting a process with a partial executable path
+    "S603", # `subprocess` call: check for execution of untrusted input
 ]
 "src/docs/source/conf.py" = [
     "INP001", # File ... is part of an implicit namespace package. Add an `__init__.py`.
@@ -113,7 +116,7 @@ convention = "google"
 
 ############ MYPY #####################
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 exclude = [
     "build/",
     "venv/",
@@ -133,20 +136,20 @@ patch = ["subprocess"]
 [tool.pytest.ini_options]
 log_format = "%(asctime)s pytest %(levelname)s %(name)s.%(funcName)s():%(lineno)i:  %(message)s"
 log_date_format = "%Y-%m-%d %H:%M:%S"
-# consider warnings errors except PytestUnraisableExceptionWarning and ResourceWarning which happens regularly in socket code,
-# and a DeprecationWarning in aioquic
+# consider warnings errors, except:
+# - PytestUnraisableExceptionWarning
+# - a DeprecationWarning in dnspython quic code
 filterwarnings = [
     "error",
     "ignore::pytest.PytestUnraisableExceptionWarning",
-    "ignore::ResourceWarning",
-    "ignore::DeprecationWarning:aioquic.*",
+    "ignore::DeprecationWarning:dns.quic._common",
 ]
 addopts = "--cov=dns_exporter/ --cov-report=xml --cov-report=html --cov-config=../pyproject.toml --reruns 2 --reruns-delay 1"
 
 
 ########### TOX #######################
 [tool.tox]
-envlist = ["py310", "py311", "py312", "py313", "py314"]
+envlist = ["py311", "py312", "py313", "py314", "py315"]
 skipsdist = true
 
 [tool.tox.env_run_base]

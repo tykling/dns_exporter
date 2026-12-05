@@ -377,8 +377,8 @@ def test_doh(dns_exporter_example_config, caplog):
     assert "dnsexp_dns_query_success 1.0" in r.text
 
 
-def test_doh_httpx_writeerror(dns_exporter_example_config, caplog, mock_dns_query_https_httx_writeerror):
-    """Test DoH error handling for httpx.WriteError."""
+def test_doh_httpx2_writeerror(dns_exporter_example_config, caplog, mock_dns_query_https_httx_writeerror):
+    """Test DoH error handling for httpx2.WriteError."""
     caplog.clear()
     caplog.set_level(logging.DEBUG)
     r = requests.get(
@@ -698,7 +698,7 @@ def test_doh_bad_statuscode(dns_exporter_example_config, mock_dns_query_https_va
     assert "failure reason is 'invalid_response_statuscode'" in caplog.text
 
 
-def test_doh_timeout(dns_exporter_example_config, mock_dns_query_httpx_connecttimeout, caplog):
+def test_doh_timeout(dns_exporter_example_config, mock_dns_query_httpx2_connecttimeout, caplog):
     """Test DoH fail with a timeout."""
     caplog.clear()
     caplog.set_level(logging.DEBUG)
