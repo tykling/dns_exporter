@@ -9,6 +9,17 @@ adheres to `Semantic
 Versioning <https://semver.org/spec/v2.0.0.html>`__.
 
 
+Unreleased
+----------
+
+Changed
+-------
+- Update dependencies, and fix support for dnspython 2.9+
+- Drop Python 3.10 support
+- Replace ``pre-commit`` with ``prek``
+- Update linters
+
+
 v1.2.3 - 2026-06-01
 -------------------
 
