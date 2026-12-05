@@ -149,7 +149,7 @@ addopts = "--cov=dns_exporter/ --cov-report=xml --cov-report=html --cov-config=.
 
 ########### TOX #######################
 [tool.tox]
-envlist = ["py311", "py312", "py313", "py314"]
+envlist = ["py311", "py312", "py313", "py314", "py315"]
 skipsdist = true
 
 [tool.tox.env_run_base]
