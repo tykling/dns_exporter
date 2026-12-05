@@ -8,7 +8,7 @@ from pathlib import Path
 from threading import Thread
 
 import dns.message
-import httpx
+import httpx2
 import pytest
 import yaml
 
@@ -257,11 +257,11 @@ def mock_dns_query_https_valuerror(mocker):
 
 
 @pytest.fixture
-def mock_dns_query_httpx_connecttimeout(mocker):
-    """Monkeypatch dns.query.https to raise a httpx.ConnectTimeout."""
+def mock_dns_query_httpx2_connecttimeout(mocker):
+    """Monkeypatch dns.query.https to raise a httpx2.ConnectTimeout."""
     mocker.patch(
         "dns.query.https",
-        side_effect=httpx.ConnectTimeout("mocked"),
+        side_effect=httpx2.ConnectTimeout("mocked"),
     )
 
 
@@ -321,16 +321,16 @@ def mock_get_dns_response_oserror(mocker):
 
 @pytest.fixture
 def mock_dns_query_https_httx_writeerror(mocker):
-    """Monkeypatch dns.query.https() to raise httpx.WriteError."""
+    """Monkeypatch dns.query.https() to raise httpx2.WriteError."""
     mocker.patch(
         "dns.query.https",
-        side_effect=httpx.WriteError("mocked"),
+        side_effect=httpx2.WriteError("mocked"),
     )
 
 
 @pytest.fixture
 def mock_socket_close_oserror(mocker):
-    """Monkeypatch dns.query.https() to raise httpx.WriteError."""
+    """Monkeypatch dns.query.https() to raise httpx2.WriteError."""
     mocker.patch(
         "socket.socket.close",
         side_effect=OSError("mocked"),

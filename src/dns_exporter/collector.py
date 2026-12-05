@@ -23,7 +23,7 @@ import dns.quic
 import dns.rcode
 import dns.rdatatype
 import dns.resolver
-import httpx
+import httpx2
 import socks  # type: ignore[import-untyped]
 from dns.message import Message, QueryMessage
 from prometheus_client.core import CounterMetricFamily, GaugeMetricFamily
@@ -552,17 +552,17 @@ class DNSCollector(Collector):
                 http_version=http_version,
                 session=self.sock.socket if self.config.connection_reuse else None,
             )
-        except httpx.ConnectError as e:
+        except httpx2.ConnectError as e:
             # raised by doh on both certificate errors and other connection issues
             reason = "certificate_error" if "CERTIFICATE_VERIFY_FAILED" in str(e) else "connection_error"
             logger.debug(f"Protocol doh raised exception, returning {reason}")
             raise ProtocolSpecificError(reason) from e
-        except (httpx.ConnectTimeout, httpx.ReadTimeout) as e:
+        except (httpx2.ConnectTimeout, httpx2.ReadTimeout) as e:
             # raised by doh on timeouts
             reason = "timeout"
             logger.debug(f"Protocol doh raised exception, returning {reason}")
             raise ProtocolSpecificError(reason) from e
-        except (httpx.WriteError, httpx.RemoteProtocolError) as e:
+        except (httpx2.WriteError, httpx2.RemoteProtocolError) as e:
             # raised by doh when the connection is closed by the remote server
             reason = "connection_error"
             logger.debug(f"Protocol doh raised exception, returning {reason}")

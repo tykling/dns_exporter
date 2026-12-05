@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import dns.query
 import dns.quic
-import httpx
+import httpx2
 from typing import Self
 
 from dns_exporter.metrics import (
@@ -144,7 +144,7 @@ class DoTSockLock(NamedTuple):
 class DoHSocket(BaseSocket):
     """DoH v4 or v6 reusable socket."""
 
-    socket: httpx.Client
+    socket: httpx2.Client
 
 
 class DoHSockLock(NamedTuple):
@@ -343,7 +343,7 @@ class SocketCache(Singleton):
                 family=config.family,
             )
             sock = DoHSocket(
-                socket=httpx.Client(http1=False, http2=True, verify=verify, transport=transport),
+                socket=httpx2.Client(http1=False, http2=True, verify=verify, transport=transport),
                 serial=i,
                 cachekey=cachekey,
                 lock=threading.Lock(),
