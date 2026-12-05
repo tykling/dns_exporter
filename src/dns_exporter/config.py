@@ -90,7 +90,7 @@ class RRValidator:
     """``fail_if_count_gt`` is an integer, fail the query if the number of RRs is larger than this number."""
 
     @classmethod
-    def create(  # noqa: PLR0913
+    def create(  # noqa: PLR0913 PLR0917
         cls: type[RRValidator],
         fail_if_matches_regexp: list[str] | None = None,
         fail_if_all_match_regexp: list[str] | None = None,

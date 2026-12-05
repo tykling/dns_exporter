@@ -82,6 +82,7 @@ ignore = [
     "EM101", # Exception must not use a string literal, assign to variable first
     "COM812", # missing-trailing-comma (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
     "ISC001", # single-line-implicit-string-concatenation (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
+    "CPY001", # no copyright notice at top of file
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -96,6 +97,7 @@ convention = "google"
     "ANN001", # Missing type annotation for function argument ...
     "ANN201", # Missing return type annotation for public function ...
     "E501", # Line too long
+    "S607", # Starting a process with a partial executable path
 ]
 "conftest.py" = [
     "T201", # print()
@@ -103,6 +105,8 @@ convention = "google"
     "ANN201", # Missing return type annotation for public function ...
     "INP001", # File `conftest.py` is part of an implicit namespace package. Add an `__init__.py`
     "PT004", # Fixture ... does not return anything, add leading underscore
+    "S607", # Starting a process with a partial executable path
+    "S603", # `subprocess` call: check for execution of untrusted input
 ]
 "src/docs/source/conf.py" = [
     "INP001", # File ... is part of an implicit namespace package. Add an `__init__.py`.
