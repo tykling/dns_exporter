@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 1
 
       - name: Update Docker image digests
-        uses: chainguard-dev/digestabot@afe360aa3b0c29d88844138e8fa0349384398967  # v1.3.1
+        uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5  # v1.3.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 ...
