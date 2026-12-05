@@ -15,16 +15,15 @@ keywords = ["prometheus", "dns", "monitoring"]
 license = {text = "BSD 3-Clause License"}
 name = "dns_exporter"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 
 ########### DEPENDENCIES ###############
 dependencies = [
-    "dnspython[doh,dnssec,idna,doq] >= 2.7.0",
-    "PyYAML >= 6.0",
-    "prometheus-client >= 0.15.0",
+    "dnspython[doh,dnssec,idna,doq] >= 2.9.2",
+    "PyYAML >= 6.0.4",
+    "prometheus-client >= 0.26.0",
     "PySocks >= 1.7.1",
-    "typing_extensions>=4.15.0",
 ]
 
 [project.optional-dependencies]
@@ -113,7 +112,7 @@ convention = "google"
 
 ############ MYPY #####################
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 exclude = [
     "build/",
     "venv/",
@@ -146,7 +145,7 @@ addopts = "--cov=dns_exporter/ --cov-report=xml --cov-report=html --cov-config=.
 
 ########### TOX #######################
 [tool.tox]
-envlist = ["py310", "py311", "py312", "py313", "py314"]
+envlist = ["py311", "py312", "py313", "py314"]
 skipsdist = true
 
 [tool.tox.env_run_base]

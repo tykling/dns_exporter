@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, NamedTuple
 import dns.query
 import dns.quic
 import httpx
-from typing_extensions import Self
+from typing import Self
 
 from dns_exporter.metrics import (
     dnsexp_socket_age_seconds,
