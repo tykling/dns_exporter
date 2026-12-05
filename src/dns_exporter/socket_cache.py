@@ -13,12 +13,11 @@ import threading
 import time
 from collections import deque
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple, Self
 
 import dns.query
 import dns.quic
 import httpx2
-from typing import Self
 
 from dns_exporter.metrics import (
     dnsexp_socket_age_seconds,

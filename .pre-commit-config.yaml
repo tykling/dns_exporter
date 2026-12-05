@@ -14,7 +14,7 @@ repos:
           - "dnspython"
           - "prometheus_client"
           - "types-PyYAML"
-          - "httpx"
+          - "httpx2"
           - "PySocks"
         args: ["--strict", "."]
         pass_filenames: false

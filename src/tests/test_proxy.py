@@ -1,7 +1,6 @@
 """Unit tests for proxy functionality."""
 
 import logging
-import sys
 
 import pytest
 import requests
