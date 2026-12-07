@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["prek == 0.6.0", "setuptools-scm == 10.0.5"]
+dev = ["prek == 0.6.0", "setuptools-scm == 10.3.4"]
 test = [
     "chardet==7.4.3", # pinned for requests compatibility
     "coverage[toml]==7.18.0",
