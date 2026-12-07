@@ -39,7 +39,7 @@ test = [
     "pytest-order==1.5.0",
     "pytest-rerunfailures==16.7",
     "requests==2.34.2",
-    "pytest-randomly==4.1.0",
+    "pytest-randomly==5.1.0",
     "tox==4.67.19",
     "types-PyYAML==6.0.12.20260518",
 ]
