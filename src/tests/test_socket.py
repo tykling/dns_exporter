@@ -15,6 +15,7 @@ from dns.quic._sync import SyncQuicConnection
 
 from dns_exporter.config import Config, ConfigDict
 from dns_exporter.socket_cache import DoHSocket, DoTSocket, PlainSocket, QUICSocket, SocketCache
+from tests import assert_success_metric
 
 
 @pytest.mark.parametrize(
@@ -43,7 +44,7 @@ def test_socket_reuse_enabled(dns_exporter_example_config, protocol, server):
         timeout=5,
     )
     assert f'server="{protocol}://{server}:' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
     assert "connection=" not in r.text
 
 
@@ -90,7 +91,7 @@ def test_socket_reuse_disabled(dns_exporter_example_config, protocol, server):
         timeout=5,
     )
     assert f'server="{protocol}://{server}:' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 @pytest.mark.usefixtures("dns_exporter_example_config_connection_label")
@@ -120,7 +121,7 @@ def test_connection_label_reuse_false(protocol, server):
         timeout=5,
     )
     assert f'server="{protocol}://{server}:' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
     assert "connection=" in r.text
 
 
@@ -151,7 +152,7 @@ def test_connection_label_reuse_true(protocol, server, dns_exporter_example_conf
         timeout=5,
     )
     assert f'server="{protocol}://{server}:' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
     assert "connection=" in r.text
 
 
@@ -371,7 +372,7 @@ def test_plain_socket_locking(dns_exporter_example_config_connection_label):
     with ThreadPoolExecutor(max_workers=3) as executor:
         results = list(executor.map(tcp_query, qnames))
     for r in results:
-        assert "dnsexp_dns_query_success 1.0" in r.text
+        assert_success_metric(r.text, "1.0")
 
 
 def dot_query(qname) -> requests.get:
@@ -396,7 +397,7 @@ def test_dot_socket_locking(dns_exporter_example_config_connection_label):
     with ThreadPoolExecutor(max_workers=3) as executor:
         results = list(executor.map(dot_query, qnames))
     for r in results:
-        assert "dnsexp_dns_query_success 1.0" in r.text
+        assert_success_metric(r.text, "1.0")
 
 
 def doh_query(qname) -> requests.get:
@@ -421,7 +422,7 @@ def test_doh_socket_locking(dns_exporter_example_config_connection_label):
     with ThreadPoolExecutor(max_workers=3) as executor:
         results = list(executor.map(doh_query, qnames))
     for r in results:
-        assert "dnsexp_dns_query_success 1.0" in r.text
+        assert_success_metric(r.text, "1.0")
 
 
 def doq_query(qname) -> requests.get:
@@ -446,7 +447,7 @@ def test_doq_socket_locking(dns_exporter_example_config_connection_label):
     with ThreadPoolExecutor(max_workers=3) as executor:
         results = list(executor.map(doq_query, qnames))
     for r in results:
-        assert "dnsexp_dns_query_success 1.0" in r.text
+        assert_success_metric(r.text, "1.0")
 
 
 def test_plain_socket_cache_delete_oserror(exporter, caplog, mock_socket_close_oserror):

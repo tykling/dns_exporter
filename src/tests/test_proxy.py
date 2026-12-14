@@ -5,6 +5,8 @@ import logging
 import pytest
 import requests
 
+from tests import assert_success_metric
+
 ###################################################################################
 
 
@@ -59,7 +61,7 @@ def test_proxy_fail(dns_exporter_example_config, proxy_server, protocol):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 ###################################################################################

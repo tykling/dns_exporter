@@ -40,6 +40,7 @@ from dns_exporter.exceptions import (
 )
 from dns_exporter.metrics import (
     FAILURE_REASONS,
+    QTIME_LABELS,
     TTL_LABELS,
     dnsexp_dns_queries_total,
     dnsexp_dns_responsetime_seconds,
@@ -218,7 +219,7 @@ class DNSCollector(Collector):
             yield from (
                 get_dns_qtime_metric(),
                 get_dns_ttl_metric(),
-                get_dns_success_metric(value=0),
+                self.get_success_metric(value=0),
             )
             return None
 
@@ -271,11 +272,11 @@ class DNSCollector(Collector):
         try:
             self.validate_response(response=response)
             self.increase_failure_reason_metric(failure_reason="", labels=self.labels)
-            yield get_dns_success_metric(1)
+            yield self.get_success_metric(value=1)
         except ValidationError as E:
             logger.debug(f"Validation failed: {E.args[1]}")
             self.increase_failure_reason_metric(failure_reason=E.args[1], labels=self.labels)
-            yield get_dns_success_metric(0)
+            yield self.get_success_metric(value=0)
 
     def handle_response_options(self, response: Message) -> None:
         """Handle response edns."""
@@ -312,6 +313,15 @@ class DNSCollector(Collector):
         # yield all the ttl metrics
         logger.debug("yielding ttl metrics")
         yield ttl
+
+    def get_success_metric(self, value: int) -> GaugeMetricFamily:
+        """Return the success metric using the subset of labels from self.labels which are in QTIME_LABELS."""
+        success_metric = get_dns_success_metric()
+        success_metric.add_metric(
+            labels=[self.labels.get(k, "none") for k in QTIME_LABELS],
+            value=value,
+        )
+        return success_metric
 
     def get_dns_response(  # noqa: PLR0911 PLR0912 C901
         self,
@@ -857,5 +867,5 @@ class FailCollector(DNSCollector):
         logger.debug(f"FailCollector returning failure reason: {self.reason}")
         yield get_dns_qtime_metric()
         yield get_dns_ttl_metric()
-        yield get_dns_success_metric(value=0)
+        yield self.get_success_metric(value=0)
         self.increase_failure_reason_metric(failure_reason=self.reason, labels=self.labels)

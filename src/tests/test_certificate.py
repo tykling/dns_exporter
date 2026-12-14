@@ -6,6 +6,8 @@ import ssl
 import pytest
 import requests
 
+from tests import assert_success_metric
+
 
 @pytest.mark.parametrize("protocol", ["dot", "doh", "doh3", "doq"])
 def test_cert_verify_fail(dns_exporter_example_config, protocol, caplog):
@@ -23,7 +25,7 @@ def test_cert_verify_fail(dns_exporter_example_config, protocol, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 @pytest.mark.parametrize("protocol", ["dot", "doh", "doh3", "doq"])
@@ -42,7 +44,7 @@ def test_cert_verify_fail_custom_ca(dns_exporter_example_config, protocol, caplo
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 @pytest.mark.parametrize("protocol", ["dot", "doh", "doh3", "doq"])
@@ -61,7 +63,7 @@ def test_cert_verify_false(dns_exporter_example_config, protocol, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 @pytest.mark.parametrize("protocol", ["dot", "doh", "doh3", "doq"])
@@ -81,7 +83,7 @@ def test_cert_verify_invalid_path(dns_exporter_example_config, protocol, caplog)
         timeout=5,
     )
     assert "FailCollector returning failure reason: invalid_request_path" in caplog.text
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 @pytest.mark.parametrize(
@@ -108,4 +110,4 @@ def test_cert_verify_custom_ca_dir(dns_exporter_example_config, protocol, caplog
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
