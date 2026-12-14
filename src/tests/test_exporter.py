@@ -9,6 +9,7 @@ import requests
 from dns_exporter.config import Config, ConfigDict, RFValidator, RRValidator
 from dns_exporter.entrypoint import main
 from dns_exporter.exporter import get_query
+from tests import assert_success_metric
 
 
 def test_main_no_config(dns_exporter_main_no_config_no_debug):
@@ -23,7 +24,7 @@ def test_main_no_config(dns_exporter_main_no_config_no_debug):
         timeout=5,
     )
     assert r.status_code == 200, "non-200 returncode"
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_noconfig_server(dns_exporter_no_main_no_config):
@@ -37,7 +38,7 @@ def test_noconfig_server(dns_exporter_no_main_no_config):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_config_server(dns_exporter_example_config):
@@ -51,7 +52,7 @@ def test_config_server(dns_exporter_example_config):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_config_endpoint(dns_exporter_example_config):
@@ -99,7 +100,7 @@ def test_invalid_qs_ip(dns_exporter_example_config):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_invalid_configfile_ip(caplog, exporter):
@@ -118,7 +119,7 @@ def test_missing_query_name(dns_exporter_example_config):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_missing_server(dns_exporter_example_config):
@@ -130,7 +131,7 @@ def test_missing_server(dns_exporter_example_config):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_undefined_module(dns_exporter_example_config, caplog):
@@ -142,7 +143,7 @@ def test_undefined_module(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_unknown_config_key(dns_exporter_example_config, caplog):
@@ -155,7 +156,7 @@ def test_unknown_config_key(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_ip_family_conflict(dns_exporter_example_config, caplog):
@@ -170,7 +171,7 @@ def test_ip_family_conflict(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_ip_conflict(dns_exporter_example_config, caplog):
@@ -185,7 +186,7 @@ def test_ip_conflict(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_ip_and_hostname(dns_exporter_example_config, caplog):
@@ -203,7 +204,7 @@ def test_ip_and_hostname(dns_exporter_example_config, caplog):
         timeout=5,
     )
     assert "Using server IP 8.8.4.4 (from config) for the DNS server connection" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_unresolvable_server(dns_exporter_example_config, caplog):
@@ -218,7 +219,7 @@ def test_unresolvable_server(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_ipv6_family(dns_exporter_example_config, caplog):
@@ -251,7 +252,7 @@ def test_ipv7_family(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_index(dns_exporter_example_config, caplog):
@@ -296,7 +297,7 @@ def test_tcp(dns_exporter_example_config, caplog):
     )
     assert 'transport="TCP"' in r.text
     assert "Protocol tcp got a DNS query response over TCP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_udptcp(dns_exporter_example_config, caplog):
@@ -315,7 +316,7 @@ def test_udptcp(dns_exporter_example_config, caplog):
     )
     assert 'transport="UDP"' in r.text
     assert "Protocol udptcp got a DNS query response over UDP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_udptcp_fallback(dns_exporter_example_config, caplog):
@@ -335,7 +336,7 @@ def test_udptcp_fallback(dns_exporter_example_config, caplog):
     )
     assert 'transport="TCP"' in r.text
     assert "Protocol udptcp got a DNS query response over TCP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_dot(dns_exporter_example_config, caplog):
@@ -354,7 +355,7 @@ def test_dot(dns_exporter_example_config, caplog):
     )
     assert 'transport="TCP"' in r.text
     assert "Protocol dot got a DNS query response over TCP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_doh(dns_exporter_example_config, caplog):
@@ -374,7 +375,7 @@ def test_doh(dns_exporter_example_config, caplog):
     assert 'transport="TCP"' in r.text
     assert 'protocol="doh"' in r.text
     assert "Protocol doh got a DNS query response over TCP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_doh_httpx2_writeerror(dns_exporter_example_config, caplog, mock_dns_query_https_httx_writeerror):
@@ -392,7 +393,7 @@ def test_doh_httpx2_writeerror(dns_exporter_example_config, caplog, mock_dns_que
         timeout=5,
     )
     assert "Protocol doh raised exception, returning connection_error" in caplog.text
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_doh3(dns_exporter_example_config, caplog):
@@ -412,7 +413,7 @@ def test_doh3(dns_exporter_example_config, caplog):
     assert 'transport="QUIC"' in r.text
     assert 'protocol="doh3"' in r.text
     assert "Protocol doh3 got a DNS query response over QUIC" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_doq(dns_exporter_example_config, caplog, recwarn):
@@ -432,7 +433,7 @@ def test_doq(dns_exporter_example_config, caplog, recwarn):
     assert 'transport="QUIC"' in r.text
     assert 'protocol="doq"' in r.text
     assert "Protocol doq got a DNS query response over QUIC" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_edns_pad(dns_exporter_example_config, caplog):
@@ -447,7 +448,7 @@ def test_edns_pad(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_no_edns(dns_exporter_example_config, caplog):
@@ -463,7 +464,7 @@ def test_no_edns(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
     assert 'nsid="no_nsid"' in r.text
 
 
@@ -522,7 +523,7 @@ def test_invalid_integer(dns_exporter_example_config, caplog):
     )
     assert "Unable to validate integer for key edns_bufsize" in caplog.text
     assert "ValueError: invalid literal for int() with base 10: 'foo'" in caplog.text
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_configure_rrvalidator(caplog, exporter):
@@ -583,7 +584,7 @@ def test_catch_unknown_exception(
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 ### ttl tests
@@ -601,7 +602,7 @@ def test_ttl(dns_exporter_example_config, caplog):
         timeout=5,
     )
     assert 'rr_value="91.239.100.100"' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_no_ttl(dns_exporter_no_main_no_config, caplog):
@@ -619,7 +620,7 @@ def test_no_ttl(dns_exporter_no_main_no_config, caplog):
         timeout=5,
     )
     assert 'rr_value="91.239.100.100"' not in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 ### connection refused
@@ -640,7 +641,7 @@ def test_connection_error_server(dns_exporter_example_config, caplog, protocol):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 @pytest.mark.parametrize("protocol", ["udp", "tcp", "udptcp", "dot", "doh", "doq"])
@@ -658,7 +659,7 @@ def test_timeout_server(dns_exporter_example_config, caplog, protocol):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_collect_ttl_value_length(dns_exporter_example_config, caplog):
@@ -676,7 +677,7 @@ def test_collect_ttl_value_length(dns_exporter_example_config, caplog):
         timeout=5,
     )
     assert 'rr_value="8.8"' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 def test_doh_bad_statuscode(dns_exporter_example_config, mock_dns_query_https_valuerror, caplog):
@@ -694,7 +695,7 @@ def test_doh_bad_statuscode(dns_exporter_example_config, mock_dns_query_https_va
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
     assert "failure reason is 'invalid_response_statuscode'" in caplog.text
 
 
@@ -712,7 +713,7 @@ def test_doh_timeout(dns_exporter_example_config, mock_dns_query_httpx2_connectt
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
     assert "failure reason is 'timeout'" in caplog.text
 
 
@@ -732,7 +733,7 @@ def test_nsid(dns_exporter_example_config, caplog):
     )
     assert 'transport="TCP"' in r.text
     assert "Protocol dot got a DNS query response over TCP" in caplog.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
     assert 'nsid="unicast2.servers.censurfridns.dk"' in r.text
 
 
@@ -785,4 +786,4 @@ def test_udp_truncated(dns_exporter_example_config, caplog):
         "No DNS response received from server udp://dns.google:53 - failure reason is 'response_truncated'..."
         in caplog.text
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")

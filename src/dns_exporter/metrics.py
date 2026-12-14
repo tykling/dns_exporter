@@ -116,7 +116,7 @@ def get_dns_qtime_metric() -> GaugeMetricFamily:
     )
 
 
-def get_dns_success_metric(value: int | None = None) -> GaugeMetricFamily:
+def get_dns_success_metric() -> GaugeMetricFamily:
     """``dnsexp_dns_query_success`` is a Gauge set to 1 when a DNS query is successful, or 0 otherwise.
 
     A DNS query is considered failed in the following cases:
@@ -127,11 +127,33 @@ def get_dns_success_metric(value: int | None = None) -> GaugeMetricFamily:
 
     A DNS query is considered a success if a DNS query response is received and any configured
     validation logic passes.
+
+    This Gauge has the same labels as ``dns_exporter.metrics.dnsexp_dns_query_time_seconds``:
+
+        - ``server``
+        - ``ip``
+        - ``port``
+        - ``protocol``
+        - ``family``
+        - ``proxy``
+        - ``query_name``
+        - ``query_type``
+        - ``transport``
+        - ``opcode``
+        - ``rcode``
+        - ``flags``
+        - ``answer``
+        - ``authority``
+        - ``additional``
+        - ``nsid``
+        - ``connection`` (if enabled)
+
+    The placeholder ``none`` is used for cases where there is no suitable value for the label.
     """
     return GaugeMetricFamily(
         name="dnsexp_dns_query_success",
         documentation="Gauge: Was this DNS query successful or not, 1 for success or 0 for failure.",
-        value=value,
+        labels=QTIME_LABELS,
     )
 
 

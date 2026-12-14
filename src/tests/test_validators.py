@@ -10,6 +10,7 @@ from dns.message import from_text
 from dns_exporter.collector import DNSCollector
 from dns_exporter.config import Config, RRValidator
 from dns_exporter.exceptions import ValidationError
+from tests import assert_success_metric
 
 test_dns_response = from_text("""id 0
 opcode QUERY
@@ -40,7 +41,7 @@ def test_validate_rcode(dns_exporter_example_config, caplog):
         timeout=5,
     )
     assert 'rcode="NXDOMAIN"' in r.text
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rcode_2(dns_exporter_example_config, caplog):
@@ -56,7 +57,7 @@ def test_validate_rcode_2(dns_exporter_example_config, caplog):
         timeout=5,
     )
     assert 'rcode="NXDOMAIN"' in r.text
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_flags fail_if_any_absent
@@ -74,7 +75,7 @@ def test_validate_flags_fail_if_any_absent(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_any_absent_2(dns_exporter_example_config, caplog):
@@ -89,7 +90,7 @@ def test_validate_flags_fail_if_any_absent_2(dns_exporter_example_config, caplog
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_flags fail_if_any_present
@@ -107,7 +108,7 @@ def test_validate_flags_fail_if_any_present(dns_exporter_example_config, caplog)
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_any_present_2(dns_exporter_example_config, caplog):
@@ -122,7 +123,7 @@ def test_validate_flags_fail_if_any_present_2(dns_exporter_example_config, caplo
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_flags fail_if_all_present
@@ -140,7 +141,7 @@ def test_validate_flags_fail_if_all_present(dns_exporter_example_config, caplog)
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_all_present_2(dns_exporter_example_config, caplog):
@@ -155,7 +156,7 @@ def test_validate_flags_fail_if_all_present_2(dns_exporter_example_config, caplo
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_all_present_3(dns_exporter_example_config, caplog):
@@ -171,7 +172,7 @@ def test_validate_flags_fail_if_all_present_3(dns_exporter_example_config, caplo
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_flags fail_if_all_absent
@@ -189,7 +190,7 @@ def test_validate_flags_fail_if_all_absent(dns_exporter_example_config, caplog):
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_all_absent_2(dns_exporter_example_config, caplog):
@@ -204,7 +205,7 @@ def test_validate_flags_fail_if_all_absent_2(dns_exporter_example_config, caplog
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_flags_fail_if_all_absent_3(dns_exporter_example_config, caplog):
@@ -219,7 +220,7 @@ def test_validate_flags_fail_if_all_absent_3(dns_exporter_example_config, caplog
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_rrs fail_if_matches_regexp
@@ -238,7 +239,7 @@ def test_validate_rrs_fail_if_matches_regexp(dns_exporter_example_config, caplog
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rrs_fail_if_matches_regexp_2(dns_exporter_example_config, caplog):
@@ -254,7 +255,7 @@ def test_validate_rrs_fail_if_matches_regexp_2(dns_exporter_example_config, capl
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_rrs fail_if_all_match_regexp
@@ -273,7 +274,7 @@ def test_validate_rrs_fail_if_all_match_regexp(dns_exporter_example_config, capl
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rrs_fail_if_all_match_regexp_2(dns_exporter_example_config, caplog):
@@ -289,7 +290,7 @@ def test_validate_rrs_fail_if_all_match_regexp_2(dns_exporter_example_config, ca
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_rrs fail_if_not_matches_regexp
@@ -308,7 +309,7 @@ def test_validate_rrs_fail_if_not_matches_regexp(dns_exporter_example_config, ca
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rrs_fail_if_not_matches_regexp_2(dns_exporter_example_config, caplog):
@@ -324,7 +325,7 @@ def test_validate_rrs_fail_if_not_matches_regexp_2(dns_exporter_example_config, 
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 # validate_rrs fail_if_none_matches_regexp
@@ -343,7 +344,7 @@ def test_validate_rrs_fail_if_none_matches_regexp(dns_exporter_example_config, c
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rrs_fail_if_none_matches_regexp_2(
@@ -362,7 +363,7 @@ def test_validate_rrs_fail_if_none_matches_regexp_2(
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 0.0" in r.text
+    assert_success_metric(r.text, "0.0")
 
 
 def test_validate_rrs_fail_if_none_matches_regexp_3(dns_exporter_example_config, caplog):
@@ -378,7 +379,7 @@ def test_validate_rrs_fail_if_none_matches_regexp_3(dns_exporter_example_config,
         },
         timeout=5,
     )
-    assert "dnsexp_dns_query_success 1.0" in r.text
+    assert_success_metric(r.text, "1.0")
 
 
 @pytest.mark.parametrize(

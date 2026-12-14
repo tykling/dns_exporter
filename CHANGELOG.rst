@@ -9,6 +9,17 @@ adheres to `Semantic
 Versioning <https://semver.org/spec/v2.0.0.html>`__.
 
 
+Unreleased
+----------
+
+Changed
+~~~~~~~
+- The ``dnsexp_dns_query_success`` metric now has the same labels as ``dnsexp_dns_query_time_seconds`` (server, ip, port,
+  protocol, family, proxy, query_name, query_type, transport, opcode, rcode, flags, answer, authority, additional, nsid,
+  and optionally connection when ``DNSEXP_CONNECTION_LABEL`` is enabled). This is a breaking change for dashboards and
+  alerts matching the unlabeled metric.
+
+
 v1.2.4 - 2026-12-05
 -------------------
 
