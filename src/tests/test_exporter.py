@@ -1,6 +1,8 @@
 """dnsexporter tests for the exporter module."""
 
 import logging
+import urllib.parse
+from typing import NoReturn
 
 import dns.flags
 import pytest
@@ -790,10 +792,9 @@ def test_udp_truncated(dns_exporter_example_config, caplog):
 
 def test_send_metric_response_broken_pipe(exporter, caplog, mocker):
     """A client disconnect while sending a metric response must not raise BrokenPipeError."""
-    import urllib.parse
 
     class FakeWFile:
-        def write(self, data):
+        def write(self, data: bytes) -> NoReturn:
             raise BrokenPipeError(32, "Broken pipe")
 
     handler = object.__new__(exporter)
