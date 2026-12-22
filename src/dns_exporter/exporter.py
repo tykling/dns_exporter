@@ -689,7 +689,7 @@ class DNSExporter(MetricsHandler):
             self.send_response(200)
             self.send_header("Content-Length", str(len(INDEX.encode("utf-8"))))
             self.end_headers()
-            self.wfile.write(INDEX.encode("utf-8"))
+            self.write_response_body(INDEX.encode("utf-8"))
             dnsexp_http_responses_total.labels(path="/", response_code=200).inc()
 
         # unknown endpoint
@@ -699,7 +699,7 @@ class DNSExporter(MetricsHandler):
             msg = b"404 not found"
             self.send_header("Content-Length", str(len(msg)))
             self.end_headers()
-            self.wfile.write(msg)
+            self.write_response_body(msg)
             dnsexp_http_responses_total.labels(
                 path=self.url.path,
                 response_code=404,
@@ -725,8 +725,18 @@ class DNSExporter(MetricsHandler):
         for header in headers:
             self.send_header(*header)
         self.end_headers()
-        self.wfile.write(output)
+        if not self.write_response_body(output):
+            return
         dnsexp_http_responses_total.labels(path=self.url.path, response_code=200).inc()
+
+    def write_response_body(self, body: bytes) -> bool:
+        """Write the response body, returning False if the client already closed the connection."""
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            logger.debug("Client disconnected before response was sent")
+            return False
+        return True
 
 
 def get_query(config: Config) -> QueryMessage:
