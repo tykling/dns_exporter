@@ -1,6 +1,8 @@
 """dnsexporter tests for the exporter module."""
 
 import logging
+import urllib.parse
+from typing import NoReturn
 
 import dns.flags
 import pytest
@@ -786,3 +788,27 @@ def test_udp_truncated(dns_exporter_example_config, caplog):
         in caplog.text
     )
     assert "dnsexp_dns_query_success 0.0" in r.text
+
+
+def test_send_metric_response_broken_pipe(exporter, caplog, mocker):
+    """A client disconnect while sending a metric response must not raise BrokenPipeError."""
+
+    class FakeWFile:
+        def write(self, data: bytes) -> NoReturn:
+            raise BrokenPipeError(32, "Broken pipe")
+
+    handler = object.__new__(exporter)
+    handler.wfile = FakeWFile()
+    handler.headers = {}
+    handler.url = urllib.parse.urlparse("http://127.0.0.1:9187/metrics")
+    handler.send_response = mocker.Mock()
+    handler.send_header = mocker.Mock()
+    handler.end_headers = mocker.Mock()
+    mocker.patch(
+        "dns_exporter.exporter.exposition._bake_output",
+        return_value=("200 OK", [], b"dnsexp_dns_query_success 1.0\n"),
+    )
+    caplog.clear()
+    caplog.set_level(logging.DEBUG)
+    handler.send_metric_response(registry=mocker.Mock(), query={})
+    assert "Client disconnected before response was sent" in caplog.text
